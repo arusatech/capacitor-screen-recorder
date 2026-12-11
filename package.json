@@ -1,0 +1,83 @@
+{
+  "name": "@annadata/capacitor-screen-recorder",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Cross-platform screen recording Capacitor 9 plugin for iOS (SPM/ReplayKit), Android (MediaProjection), PWA (Web), and Electron.",
+  "main": "dist/plugin.cjs.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/esm/index.d.ts",
+  "unpkg": "dist/plugin.js",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/plugin.cjs.js"
+    },
+    "./electron/main": {
+      "types": "./dist/esm/electron/main.d.ts",
+      "import": "./dist/esm/electron/main.js"
+    },
+    "./electron/preload": {
+      "types": "./dist/esm/electron/preload.d.ts",
+      "import": "./dist/esm/electron/preload.js"
+    }
+  },
+  "files": [
+    "dist",
+    "ios",
+    "android",
+    "Package.swift"
+  ],
+  "scripts": {
+    "build": "npm run build:tsc && npm run build:rollup",
+    "build:tsc": "tsc",
+    "build:rollup": "rollup -c rollup.config.js",
+    "test": "vitest run",
+    "clean": "node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true})\""
+  },
+  "keywords": [
+    "capacitor",
+    "capacitor-plugin",
+    "screen-recorder",
+    "screen-recording",
+    "ios",
+    "android",
+    "pwa",
+    "electron",
+    "replaykit",
+    "mediaprojection"
+  ],
+  "capacitor": {
+    "ios": {
+      "src": "ios",
+      "name": "AnnadataCapacitorScreenRecorder"
+    },
+    "android": {
+      "src": "android"
+    },
+    "web": {
+      "bundled": true
+    }
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
+    "@rollup/plugin-commonjs": "^29.0.0",
+    "@rollup/plugin-node-resolve": "^16.0.0",
+    "@types/node": "^22.10.0",
+    "rollup": "^4.28.1",
+    "typescript": "~5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "peerDependencies": {
+    "@capacitor/android": ">=9.0.0",
+    "@capacitor/core": ">=9.0.0",
+    "@capacitor/ios": ">=9.0.0"
+  },
+  "author": "Annadata AI",
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT"
+}
